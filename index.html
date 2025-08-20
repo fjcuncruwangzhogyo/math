@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI公式转换器 - 在线版</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/7.8.2/docx.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧮 AI公式转换器</h1>
+            <p class="subtitle">将ChatGPT、DeepSeek、腾讯元宝生成的数学公式转换为Word文档</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <h2>📝 输入AI生成的内容</h2>
+                <textarea 
+                    id="inputText" 
+                    placeholder="请粘贴包含数学公式的内容...&#10;&#10;支持格式：&#10;• $公式$ (行内公式)&#10;• $$公式$$ (行间公式)&#10;• \(公式\) 或 \[公式\]&#10;• LaTeX数学符号"
+                    rows="12"
+                ></textarea>
+                
+                <div class="button-group">
+                    <button id="clearBtn" class="btn btn-secondary">🗑️ 清空内容</button>
+                    <button id="previewBtn" class="btn btn-primary">👁️ 预览转换</button>
+                    <button id="exportBtn" class="btn btn-success">📄 导出Word</button>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <h2>👀 转换预览</h2>
+                <div id="previewArea" class="preview-content">
+                    <p class="placeholder-text">点击"预览转换"查看转换效果...</p>
+                </div>
+            </div>
+
+            <div class="example-section">
+                <h2>💡 使用示例</h2>
+                <div class="examples">
+                    <div class="example-item">
+                        <h3>基础公式</h3>
+                        <code>二次方程：$ax^2 + bx + c = 0$</code>
+                        <button class="example-btn" data-example="basic">使用此示例</button>
+                    </div>
+                    <div class="example-item">
+                        <h3>复杂公式</h3>
+                        <code>积分：$$\int_a^b f(x)dx = F(b) - F(a)$$</code>
+                        <button class="example-btn" data-example="complex">使用此示例</button>
+                    </div>
+                    <div class="example-item">
+                        <h3>物理公式</h3>
+                        <code>质能方程：$E = mc^2$</code>
+                        <button class="example-btn" data-example="physics">使用此示例</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="status-bar">
+                <span id="statusText">就绪</span>
+            </div>
+            <div class="info">
+                <p>💡 提示：支持LaTeX格式的数学公式，转换后可直接在Word中使用</p>
+                <p>🔧 技术支持：HTML5 + JavaScript + docx.js</p>
+            </div>
+        </footer>
+    </div>
+
+    <div id="loadingModal" class="modal">
+        <div class="modal-content">
+            <div class="loading-spinner"></div>
+            <p>正在生成Word文档...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
